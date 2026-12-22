@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+chunks/
+data-export.sql
+.test-api-key
+.dev.vars

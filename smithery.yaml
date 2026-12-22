@@ -1,0 +1,40 @@
+# Smithery.ai MCP Server Registration
+# Submit at: https://smithery.ai/submit
+
+name: LeadAPI
+description: >
+  Access 1.4M+ verified US business leads via MCP. Search contractors
+  (roofing, plumbing, electrical, HVAC, painting, landscaping), realtors
+  (270k+ with mobile numbers), and home service providers.
+  Query by industry, category, state, and city.
+
+homepage: https://scrubbeddata.com
+repository: null
+icon: null
+
+server:
+  url: https://data-api.square-river-a91d.workers.dev/mcp
+  transport: streamable-http
+  authentication:
+    type: bearer
+    description: Get your API key at https://scrubbeddata.com
+
+tools:
+  - name: search_leads
+    description: Search 1.4M+ verified business leads by industry, category, location
+  - name: lookup_business
+    description: Look up a specific business by name or phone number
+  - name: get_lead_stats
+    description: Get database statistics and coverage info
+
+categories:
+  - data
+  - business
+  - leads
+  - real-estate
+  - contractors
+
+pricing:
+  model: per-query
+  free_tier: 1000 queries
+  paid: $0.01 per query

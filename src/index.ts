@@ -1,0 +1,129 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { leadRoutes } from './routes/leads';
+import { metaRoutes } from './routes/meta';
+import { keyRoutes } from './routes/keys';
+import { mcpHandler } from './routes/mcp';
+import { authMiddleware } from './lib/auth';
+
+type Bindings = {
+  DB: D1Database;
+  ENVIRONMENT: string;
+};
+
+const app = new Hono<{ Bindings: Bindings }>();
+
+// CORS — open for AI agents
+app.use('/*', cors({
+  origin: '*',
+  allowMethods: ['GET', 'POST', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type'],
+}));
+
+// Public endpoints (no auth)
+app.route('/meta', metaRoutes);
+app.route('/keys', keyRoutes);
+
+// llms.txt — AI agent discovery standard
+app.get('/llms.txt', (c) => {
+  return c.text(`# LeadAPI — Business Lead Data for AI Agents
+
+> LeadAPI provides real-time access to 1.4M+ verified US business leads across contractors, realtors, and home services. Query by industry, location, category, and more.
+
+## Available Data
+
+- US Contractors: 700k+ leads (roofing, plumbing, electrical, HVAC, painting, landscaping, windows)
+- US Realtors: 270k+ agents with verified mobile numbers
+- Home Services: Kitchen/bath, carpet, mowing, pool maintenance, tree trimming
+- Swedish Businesses: Company data with CEO names, revenue, employees
+
+## API Endpoints
+
+- GET /api/leads/search?industry=contractors&category=roofing&state=TX — Search leads
+- GET /api/leads/stats — Dataset statistics
+- GET /api/leads/industries — List available industries
+- GET /api/leads/categories?industry=contractors — List categories in an industry
+
+## Authentication
+
+Send API key as Bearer token: \`Authorization: Bearer your-api-key\`
+Free tier: 1000 queries. Pro: $0.01/query (1 cent per result).
+
+## MCP Server
+
+This API is also available as an MCP (Model Context Protocol) server.
+Endpoint: POST /mcp
+
+## Pricing
+
+- Free: 1000 queries, 10 results per query
+- Pro: $0.01 per query, up to 100 results per query
+- Enterprise: Custom pricing, bulk export, webhooks
+
+## Contact
+
+API access: https://scrubbeddata.com
+`);
+});
+
+// /.well-known/mcp.json — MCP discovery
+app.get('/.well-known/mcp.json', (c) => {
+  return c.json({
+    schema_version: '1.0',
+    name: 'LeadAPI',
+    description: 'Access 1.4M+ verified US business leads. Search contractors, realtors, and home service providers by industry, category, and location.',
+    url: 'https://data-api.square-river-a91d.workers.dev/mcp',
+    transport: 'streamable-http',
+    authentication: {
+      type: 'bearer',
+      instructions: 'Get your API key at https://scrubbeddata.com'
+    },
+    tools: [
+      {
+        name: 'search_leads',
+        description: 'Search business leads by industry, category, state, city. Returns name, phone, email, website, address, rating, reviews.',
+        parameters: {
+          industry: 'string — contractors, realtors, home_services, swedish_businesses',
+          category: 'string — e.g. roofing, plumbing, electrical, real_estate_agent',
+          state: 'string — US state code e.g. TX, CA, FL',
+          city: 'string — City name',
+          limit: 'number — Max results (default 10, max 100)'
+        }
+      },
+      {
+        name: 'get_lead_stats',
+        description: 'Get statistics about available leads — counts by industry, category, state.',
+      },
+      {
+        name: 'lookup_business',
+        description: 'Look up a specific business by name or phone number.',
+        parameters: {
+          name: 'string — Business name (partial match)',
+          phone: 'string — Phone number (digits only)'
+        }
+      }
+    ]
+  });
+});
+
+// API routes (auth required)
+app.use('/api/*', authMiddleware);
+app.route('/api/leads', leadRoutes);
+
+// MCP endpoint
+app.post('/mcp', mcpHandler);
+
+// Health check
+app.get('/', (c) => {
+  return c.json({
+    service: 'LeadAPI',
+    version: '1.0.0',
+    description: 'Business lead data API for AI agents',
+    docs: '/llms.txt',
+    mcp: '/.well-known/mcp.json',
+    leads_count: '1.4M+',
+    industries: ['contractors', 'realtors', 'home_services', 'swedish_businesses'],
+  });
+});
+
+export default app;

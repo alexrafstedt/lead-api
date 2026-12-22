@@ -1,0 +1,11 @@
+name = "data-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lead-db"
+database_id = "1d20f26e-1044-480e-985d-59b94748ee84"
