@@ -4,11 +4,15 @@ import { leadRoutes } from './routes/leads';
 import { metaRoutes } from './routes/meta';
 import { keyRoutes } from './routes/keys';
 import { mcpHandler } from './routes/mcp';
+import { handleCommasWebhook } from './routes/webhooks';
 import { authMiddleware } from './lib/auth';
 
 type Bindings = {
   DB: D1Database;
   ENVIRONMENT: string;
+  COMMAS_API_KEY: string;
+  COMMAS_API_URL: string;
+  COMMAS_WEBHOOK_SECRET: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
@@ -105,6 +109,9 @@ app.get('/.well-known/mcp.json', (c) => {
     ]
   });
 });
+
+// Commas webhook (public, no auth)
+app.post('/webhooks/commas', handleCommasWebhook);
 
 // API routes (auth required)
 app.use('/api/*', authMiddleware);
