@@ -43,7 +43,7 @@ export async function mcpHandler(c: Context) {
                   industry: {
                     type: 'string',
                     description: 'Industry to search: contractors, legal, insurance, realtors, trucking, accountants, home_services, small_business, swedish_businesses',
-                    enum: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'small_business', 'swedish_businesses'],
+                    enum: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'homeowners', 'small_business', 'swedish_businesses'],
                   },
                   category: {
                     type: 'string',

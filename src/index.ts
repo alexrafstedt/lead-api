@@ -43,6 +43,7 @@ app.get('/llms.txt', (c) => {
 - Trucking: 250k+ (FMCSA-verified owner-operators and fleet companies with DOT/MC numbers)
 - Accountants: 62k+ (IRS PTIN verified CPAs and tax professionals)
 - Home Services: Pest control, kitchen/bath, carpet, mowing, pool maintenance
+- Homeowners: 7k+ property owners with skip-traced mobile, email, property value, equity
 - Small Business: New LLC owners with contact info
 - Swedish Businesses: Company data with CEO names, revenue, employees
 
@@ -92,7 +93,7 @@ app.get('/.well-known/mcp.json', (c) => {
         name: 'search_leads',
         description: 'Search business leads by industry, category, state, city. Returns name, phone, email, website, address, rating, reviews.',
         parameters: {
-          industry: 'string — contractors, legal, insurance, realtors, trucking, accountants, home_services, small_business, swedish_businesses',
+          industry: 'string — contractors, legal, insurance, realtors, trucking, accountants, home_services, homeowners, small_business, swedish_businesses',
           category: 'string — e.g. roofing, plumbing, electrical, real_estate_agent',
           state: 'string — US state code e.g. TX, CA, FL',
           city: 'string — City name',
@@ -134,7 +135,7 @@ app.get('/', (c) => {
     docs: '/llms.txt',
     mcp: '/.well-known/mcp.json',
     leads_count: '2.4M+',
-    industries: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'small_business', 'swedish_businesses'],
+    industries: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'homeowners', 'small_business', 'swedish_businesses'],
   });
 });
 
