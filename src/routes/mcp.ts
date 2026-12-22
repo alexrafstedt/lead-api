@@ -36,18 +36,18 @@ export async function mcpHandler(c: Context) {
           tools: [
             {
               name: 'search_leads',
-              description: 'Search 1.4M+ verified US business leads. Query contractors (roofing, plumbing, electrical, HVAC, painting, landscaping), realtors (270k+ with mobile), and home service providers. Returns name, phone, email, website, address, rating, reviews.',
+              description: 'Search 2.4M+ verified US business leads across 9 industries. Returns name, phone, email, website, address, rating, reviews.',
               inputSchema: {
                 type: 'object',
                 properties: {
                   industry: {
                     type: 'string',
-                    description: 'Industry to search: contractors, realtors, home_services, swedish_businesses',
-                    enum: ['contractors', 'realtors', 'home_services', 'swedish_businesses'],
+                    description: 'Industry to search: contractors, legal, insurance, realtors, trucking, accountants, home_services, small_business, swedish_businesses',
+                    enum: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'small_business', 'swedish_businesses'],
                   },
                   category: {
                     type: 'string',
-                    description: 'Specific category, e.g. "roofing", "plumbing", "electrical", "HVAC", "painting", "landscaping", "real_estate_agent"',
+                    description: 'Category, e.g. "roofing", "plumbing", "Owner-operator", "Attorney", "Life insurance agent", "Pest control", "Real estate agent", "Accountant"',
                   },
                   state: {
                     type: 'string',

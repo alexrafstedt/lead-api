@@ -39,15 +39,15 @@ keyRoutes.post('/register', async (c) => {
   const keyHash = await hashKey(apiKey);
 
   await c.env.DB.prepare(
-    'INSERT INTO api_keys (key_hash, name, email, credits_remaining, tier) VALUES (?, ?, ?, 1000, \'free\')'
+    'INSERT INTO api_keys (key_hash, name, email, credits_remaining, tier) VALUES (?, ?, ?, 50, \'free\')'
   ).bind(keyHash, body.name, body.email).run();
 
   return c.json({
     api_key: apiKey,
     tier: 'free',
-    credits: 1000,
+    credits: 50,
     upgrade: '/keys/tiers',
-    note: 'Save this key — it cannot be recovered. Free tier: 1000 queries.',
+    note: 'Save this key — it cannot be recovered. Free tier: 50 queries.',
     usage: {
       header: 'Authorization: Bearer ' + apiKey,
       example: `curl -H "Authorization: Bearer ${apiKey}" "https://data-api.square-river-a91d.workers.dev/api/leads/search?industry=contractors&category=roofing&state=TX"`,

@@ -32,13 +32,18 @@ app.route('/keys', keyRoutes);
 app.get('/llms.txt', (c) => {
   return c.text(`# LeadAPI — Business Lead Data for AI Agents
 
-> LeadAPI provides real-time access to 1.4M+ verified US business leads across contractors, realtors, and home services. Query by industry, location, category, and more.
+> LeadAPI provides real-time access to 2.4M+ verified US business leads across 9 industries. Query by industry, location, category, and more.
 
 ## Available Data
 
-- US Contractors: 700k+ leads (roofing, plumbing, electrical, HVAC, painting, landscaping, windows)
-- US Realtors: 270k+ agents with verified mobile numbers
-- Home Services: Kitchen/bath, carpet, mowing, pool maintenance, tree trimming
+- US Contractors: 1M+ leads (roofing, plumbing, electrical, HVAC, painting, landscaping, windows)
+- Attorneys: 440k+ (NY Bar licensed, personal injury, family law, estate planning, SSDI)
+- Insurance Agents: 320k+ (life, Medicare, state-licensed with NPN)
+- US Realtors: 275k+ agents with verified mobile numbers
+- Trucking: 250k+ (FMCSA-verified owner-operators and fleet companies with DOT/MC numbers)
+- Accountants: 62k+ (IRS PTIN verified CPAs and tax professionals)
+- Home Services: Pest control, kitchen/bath, carpet, mowing, pool maintenance
+- Small Business: New LLC owners with contact info
 - Swedish Businesses: Company data with CEO names, revenue, employees
 
 ## API Endpoints
@@ -51,7 +56,7 @@ app.get('/llms.txt', (c) => {
 ## Authentication
 
 Send API key as Bearer token: \`Authorization: Bearer your-api-key\`
-Free tier: 1000 queries. Pro: $0.01/query (1 cent per result).
+Free tier: 50 queries. Pro: $0.01/query (1 cent per result).
 
 ## MCP Server
 
@@ -60,7 +65,7 @@ Endpoint: POST /mcp
 
 ## Pricing
 
-- Free: 1000 queries, 10 results per query
+- Free: 50 queries, 10 results per query
 - Pro: $0.01 per query, up to 100 results per query
 - Enterprise: Custom pricing, bulk export, webhooks
 
@@ -75,7 +80,7 @@ app.get('/.well-known/mcp.json', (c) => {
   return c.json({
     schema_version: '1.0',
     name: 'LeadAPI',
-    description: 'Access 1.4M+ verified US business leads. Search contractors, realtors, and home service providers by industry, category, and location.',
+    description: 'Access 2.4M+ verified US business leads across 9 industries: contractors, attorneys, insurance agents, realtors, trucking, accountants, and more.',
     url: 'https://data-api.square-river-a91d.workers.dev/mcp',
     transport: 'streamable-http',
     authentication: {
@@ -87,7 +92,7 @@ app.get('/.well-known/mcp.json', (c) => {
         name: 'search_leads',
         description: 'Search business leads by industry, category, state, city. Returns name, phone, email, website, address, rating, reviews.',
         parameters: {
-          industry: 'string — contractors, realtors, home_services, swedish_businesses',
+          industry: 'string — contractors, legal, insurance, realtors, trucking, accountants, home_services, small_business, swedish_businesses',
           category: 'string — e.g. roofing, plumbing, electrical, real_estate_agent',
           state: 'string — US state code e.g. TX, CA, FL',
           city: 'string — City name',
@@ -128,8 +133,8 @@ app.get('/', (c) => {
     description: 'Business lead data API for AI agents',
     docs: '/llms.txt',
     mcp: '/.well-known/mcp.json',
-    leads_count: '1.4M+',
-    industries: ['contractors', 'realtors', 'home_services', 'swedish_businesses'],
+    leads_count: '2.4M+',
+    industries: ['contractors', 'legal', 'insurance', 'realtors', 'trucking', 'accountants', 'home_services', 'small_business', 'swedish_businesses'],
   });
 });
 

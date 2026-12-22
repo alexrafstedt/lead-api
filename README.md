@@ -1,12 +1,17 @@
 # LeadAPI — Business Lead Data for AI Agents
 
-MCP server and REST API providing real-time access to 1.4M+ verified US business leads. Built for AI agents to discover, query, and pay for lead data programmatically.
+MCP server and REST API providing real-time access to 2.4M+ verified business leads across 9 industries. Built for AI agents to discover, query, and pay for lead data programmatically.
 
 ## Data
 
-- **US Contractors:** 700k+ leads (roofing, plumbing, electrical, HVAC, painting, landscaping, windows)
-- **US Realtors:** 270k+ agents with verified mobile numbers
-- **Home Services:** Kitchen/bath, carpet, mowing, pool maintenance, tree trimming
+- **US Contractors:** 1M+ leads (roofing, plumbing, electrical, HVAC, painting, landscaping, windows)
+- **Attorneys:** 440k+ (NY Bar licensed, personal injury, family law, estate planning, SSDI)
+- **Insurance Agents:** 320k+ (life, Medicare, state-licensed with NPN)
+- **US Realtors:** 275k+ agents with verified mobile numbers
+- **Trucking:** 250k+ (FMCSA-verified owner-operators and fleet companies with DOT/MC numbers)
+- **Accountants:** 62k+ (IRS PTIN verified CPAs and tax professionals)
+- **Home Services:** Pest control, kitchen/bath, carpet, mowing, pool maintenance
+- **Small Business:** New LLC owners with contact info
 - **Swedish Businesses:** Company data with CEO names, revenue, employees
 
 ## Endpoints
@@ -38,7 +43,7 @@ MCP server and REST API providing real-time access to 1.4M+ verified US business
 Authorization: Bearer your-api-key
 ```
 
-Register for a free key (1000 queries):
+Register for a free key (50 queries):
 
 ```bash
 curl -X POST https://data-api.square-river-a91d.workers.dev/keys/register \
@@ -50,7 +55,7 @@ curl -X POST https://data-api.square-river-a91d.workers.dev/keys/register \
 
 | Tier | Queries | Price |
 |------|---------|-------|
-| Free | 1,000 | $0 |
+| Free | 50 | $0 |
 | Starter | 5,000 | $25 |
 | Growth | 25,000 | $100 |
 | Pro | 100,000 | $300 |
