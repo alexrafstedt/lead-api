@@ -10,3 +10,6 @@ COMMAS_API_URL = "https://www.fanbasis.com/public-api"
 binding = "DB"
 database_name = "lead-db"
 database_id = "1d20f26e-1044-480e-985d-59b94748ee84"
+
+[ai]
+binding = "AI"

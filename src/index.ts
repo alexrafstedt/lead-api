@@ -5,14 +5,18 @@ import { metaRoutes } from './routes/meta';
 import { keyRoutes } from './routes/keys';
 import { mcpHandler } from './routes/mcp';
 import { handleCommasWebhook } from './routes/webhooks';
+import { homeownerRoutes } from './routes/homeowners';
+import { analyzeRoutes } from './routes/analyze';
 import { authMiddleware } from './lib/auth';
 
 type Bindings = {
   DB: D1Database;
+  AI: Ai;
   ENVIRONMENT: string;
   COMMAS_API_KEY: string;
   COMMAS_API_URL: string;
   COMMAS_WEBHOOK_SECRET: string;
+  PHANTOM_DATA_API_KEY: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
@@ -53,6 +57,9 @@ app.get('/llms.txt', (c) => {
 - GET /api/leads/stats — Dataset statistics
 - GET /api/leads/industries — List available industries
 - GET /api/leads/categories?industry=contractors — List categories in an industry
+- POST /api/analyze/ask — AI-powered lead analysis (5 credits)
+- POST /api/homeowners/estimate — Get homeowner data pricing
+- POST /api/homeowners/order — Order fresh skip-traced homeowner data ($0.02/record)
 
 ## Authentication
 
@@ -122,6 +129,8 @@ app.post('/webhooks/commas', handleCommasWebhook);
 // API routes (auth required)
 app.use('/api/*', authMiddleware);
 app.route('/api/leads', leadRoutes);
+app.route('/api/homeowners', homeownerRoutes);
+app.route('/api/analyze', analyzeRoutes);
 
 // MCP endpoint
 app.post('/mcp', mcpHandler);
